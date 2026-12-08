@@ -114,7 +114,48 @@ if "prediction" in st.session_state:
     CO2_KG_PER_KWH = 0.4  # German electricity mix: ~0.4 kg CO2 per kWh produced
 
     kwp = roof["area"] / M2_PER_KWP            # possible peak power on this roof
-    kwh_per_year = kwp * KWH_PER_KWP           # rough yearly production
+    #kwh_per_year = kwp * KWH_PER_KWP           # rough yearly production
+
+    import math
+
+    # Read the characteristics of the selected roof
+    direction = roof["aspect"]
+    tilt = roof["slope"]
+    shading = roof["schatten"]
+
+    # Orientation correction
+    # South-facing roofs receive the highest reference factor.
+    direction_factor = 0.8 + 0.2 * math.cos(
+        math.radians(direction - 180)
+    )
+
+    # Tilt correction
+    # Use 35 degrees as an illustrative reference inclination.
+    tilt_factor = math.cos(
+        math.radians(tilt - 35)
+    )
+
+    # Shading correction
+    # Assume the entered percentage represents annual energy loss.
+    shading_factor = 1 - shading / 100
+
+    # Calculate roof-dependent specific energy yield.
+    # These are heuristic factors, not trained ML predictions.
+    specific_yield = (
+        KWH_PER_KWP
+        * direction_factor
+        * tilt_factor
+        * shading_factor
+    )
+
+    # Calculate annual electricity production.
+    kwh_per_year = kwp * specific_yield
+
+    st.info(
+        "Experimental roof-dependent energy estimate. "
+        "Correction factors are illustrative and not yet validated."
+    )
+
     price = st.slider("Your electricity price (€ per kWh)", 0.10, 0.60, 0.35, 0.01)
     savings = kwh_per_year * price             # money not paid to the utility
     co2_tons = kwh_per_year * CO2_KG_PER_KWH / 1000  # CO2 avoided vs. grid power
