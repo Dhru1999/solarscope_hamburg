@@ -3,7 +3,7 @@
 # ☀️ SolarScope Hamburg
 
 ### 864,358 roofs. 103 districts. One question:
-## *Where should Hamburg put solar panels first?*
+## *Where should I put solar panels first on My House Roof?*
 
 **👉 [Try the live app](https://solarscopehamburg-o97rjf53ukjsbdkgzyzcqe.streamlit.app/)**: check your own roof in 10 seconds
 
