@@ -44,10 +44,10 @@ CLASS_LABELS = {
     1: "Eignung 1 - very suitable (very high irradiation)",
     2: "Eignung 2 - highly suitable (high irradiation)",
     3: "Eignung 3 - suitable (medium irradiation)",
-    6: "Eignung 6 - marginal (low irradiation / needs on-site check)",
+    6: "Eignung 6 - marginal (low irradiation/needs on-site check)",
 }
 
-st.title("🏠 My roof - is it worth it?")
+st.title("🏠 My roof - is it suitable for solar installation?")
 st.write(
     "Enter what you know about your roof. The model predicts the official "
     "suitability class; the calculator gives a rough estimate of the yearly benefit."
@@ -151,11 +151,6 @@ if "prediction" in st.session_state:
     # Calculate annual electricity production.
     kwh_per_year = kwp * specific_yield
 
-    st.info(
-        "Experimental roof-dependent energy estimate. "
-        "Correction factors are illustrative and not yet validated."
-    )
-
     price = st.slider("Your electricity price (€ per kWh)", 0.10, 0.60, 0.35, 0.01)
     savings = kwh_per_year * price             # money not paid to the utility
     co2_tons = kwh_per_year * CO2_KG_PER_KWH / 1000  # CO2 avoided vs. grid power
@@ -165,9 +160,3 @@ if "prediction" in st.session_state:
     c2.metric("Yearly production (est.)", f"{kwh_per_year:,.0f} kWh")
     c3.metric("CO2 avoided per year (est.)", f"{co2_tons:.1f} t")
     st.metric("Yearly savings (est.)", f"€ {savings:,.0f}")
-
-    st.caption(
-        "Rough estimates only - a real offer needs an on-site inspection. "
-        "The prediction uses only size, direction, tilt, shading and roof type, "
-        "and reflects the values entered when you clicked \"Check my roof\"."
-    )
